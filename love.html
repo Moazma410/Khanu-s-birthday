@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do you love me?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html" aria-current=page>Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>Do you love me?</h1><p class="lead" id="tease">Choose wisely, Khan.</p>
+<div class="choices"><a class="btn" href="count.html">Yes 💖</a><button class="btn ghost" id="no">No</button></div>
+
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const no=document.getElementById('no'),tease=document.getElementById('tease');
+const taunts=['Nice try!','Wrong button, Khan.','Too slow 😜','Are you sure? Think again.','The Yes button is right there.','No is not available today.'];let n=0;
+function run(e){
+  e.preventDefault();
+  if(no.parentElement!==document.body){document.body.append(no);no.style.position='fixed';no.style.zIndex=8}
+  no.style.left=12+Math.random()*(innerWidth-no.offsetWidth-24)+'px';
+  no.style.top=innerHeight*.5+Math.random()*(innerHeight*.5-no.offsetHeight-20)+'px';
+  tease.textContent=taunts[n++%taunts.length];tone(250,0,.1);
+}
+no.addEventListener('pointerenter',run);no.addEventListener('pointerdown',run);no.addEventListener('click',run);</script>
+</body>
+</html>

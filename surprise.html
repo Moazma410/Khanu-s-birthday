@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A surprise for Khan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html" aria-current=page>Surprise</a></nav>
+<main>
+<h1>One last thing</h1><p class="lead" id="tap">Open your gift.</p>
+<button id="gift" aria-label="Open the gift">🎁</button>
+<div class="letter" id="secret" hidden><p id="type" aria-live="polite"></p></div>
+<p><a class="btn ghost" href="index.html">Watch the boom again</a></p>
+
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+/* EDIT your secret message */
+const text="Khan, real talk: life is way better with you in it. No matter how busy we get, you will always be my person. Happy birthday, bestie. ❤️";
+document.getElementById('gift').onclick=e=>{
+  e.currentTarget.hidden=true;document.getElementById('tap').textContent='This is for you:';
+  document.getElementById('secret').hidden=false;burst(innerWidth/2,innerHeight/2,240);
+  const p=document.getElementById('type'),ch=[...text];let i=0;
+  const n=setInterval(()=>{p.textContent+=ch[i++];if(i>=ch.length)clearInterval(n)},35);
+};</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much do you love me?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>I knew it! 💖</h1><p class="lead">Now tell me how much. Enter a number.</p>
+<form id="f"><input id="num" type="number" min="1" max="10000" value="1000" aria-label="How many times"> <button class="btn">Show the love</button></form>
+<p class="lead" id="total" aria-live="polite"></p><div id="wall"></div>
+<p class="next"><a class="btn" href="album.html">Photo album →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+document.getElementById('f').onsubmit=e=>{
+  e.preventDefault();
+  const n=Math.max(1,Math.min(10000,Math.floor(+document.getElementById('num').value)||1000));
+  document.getElementById('wall').textContent='I love you \u2764\uFE0F  '.repeat(n);
+  document.getElementById('total').textContent='I love You '+n+' times Khanu. No take-backs!';
+  burst(innerWidth/2,innerHeight/3,220);happyTune();
+};</script>
+</body>
+</html>

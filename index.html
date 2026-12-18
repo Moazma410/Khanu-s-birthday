@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Khan</title>
+<meta name="claude:search" content="A multi-page birthday website with a bomb countdown opening, confetti, message cards, a memory timeline, a cake with candles, a balloon game and a gift surprise. Bright festive colours on a dark night background.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html" aria-current=page>Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+
+<section id="stage">
+  <p id="hint">Something is here for you, Khan…</p>
+  <button id="bomb" aria-label="Light the bomb">
+    <span class="fuse"><span class="spark"></span></span><span class="cap"></span><span class="ball"></span>
+  </button>
+  <p id="count" aria-live="assertive">Tap the bomb</p>
+</section>
+<section id="party" hidden>
+  <p class="boomword">BOOM!</p>
+  <h1><span>Happy</span><span>Birthday</span><span class="name">Khan</span></h1>
+  <p class="lead">Today is all about you, bestie. Come see what I made.</p>
+  <p><a class="btn" href="wishes.html">Start the party →</a></p>
+  <p><button class="btn ghost" id="tune">♪ Play the birthday tune</button></p>
+</section>
+
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const bomb=document.getElementById('bomb'),count=document.getElementById('count');
+let lit=false;
+bomb.onclick=()=>{
+  if(lit)return;lit=true;bomb.classList.add('lit');
+  let n=3;
+  const tick=()=>{
+    if(n>0){count.textContent=n;count.classList.remove('pop');void count.offsetWidth;count.classList.add('pop');tone(440+(3-n)*140,0,.15);n--;setTimeout(tick,800);}
+    else{
+      boom();document.body.classList.add('shake','flash');
+      document.getElementById('stage').hidden=true;document.getElementById('party').hidden=false;
+      burst(innerWidth/2,innerHeight/2,260);
+      let k=0;const t=setInterval(()=>{burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,70);if(++k>6)clearInterval(t)},450);
+    }
+  };tick();
+};
+document.getElementById('tune').onclick=happyTune;</script>
+</body>
+</html>

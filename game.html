@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balloon pop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html" aria-current=page>Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>Balloon pop</h1><p class="lead">Pop as many as you can in 20 seconds. Birthday boy rules: no excuses.</p>
+<p class="score">Score <b id="s">0</b> · Time <b id="t">20</b></p>
+<div id="sky"><button class="btn" id="go">Start</button></div>
+<p id="result" class="lead" aria-live="polite"></p>
+<p class="next"><a class="btn" href="surprise.html">One last thing →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const sky=document.getElementById('sky'),go=document.getElementById('go'),s=document.getElementById('s'),t=document.getElementById('t'),res=document.getElementById('result');
+go.onclick=()=>{
+  let score=0,time=20;s.textContent=0;t.textContent=20;res.textContent='';go.hidden=true;
+  const make=setInterval(()=>{
+    const b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','Balloon');
+    b.style.left=Math.random()*85+'%';b.style.background=COLORS[Math.random()*COLORS.length|0];b.style.animationDuration=2.2+Math.random()*2+'s';
+    b.onpointerdown=b.onclick=()=>{if(!b.isConnected)return;s.textContent=++score;const r=b.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,18);tone(700,0,.08);b.remove();};
+    b.onanimationend=()=>b.remove();sky.append(b);
+  },450);
+  const clock=setInterval(()=>{
+    t.textContent=--time;
+    if(!time){clearInterval(clock);clearInterval(make);sky.querySelectorAll('.balloon').forEach(b=>b.remove());go.hidden=false;go.textContent='Play again';
+      res.textContent=score>=25?'Legend! '+score+' balloons.':score>=12?score+' balloons. Not bad, Khan!':score+' balloons. Age is catching up 😄';}
+  },1000);
+};</script>
+</body>
+</html>

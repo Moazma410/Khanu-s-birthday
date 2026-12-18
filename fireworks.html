@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireworks for Khan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html" aria-current=page>Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>Fireworks night</h1><p class="lead">Tap the sky to launch your own.</p>
+<div class="scene"><canvas id="sky2" aria-label="Fireworks"></canvas><span class="banner">HBD KHAN</span></div>
+<p class="next"><a class="btn" href="heart.html">Open the heart →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const c=document.getElementById('sky2'),g=c.getContext('2d');let rockets=[],sparks=[];
+function fit(){c.width=c.clientWidth;c.height=c.clientHeight}fit();addEventListener('resize',fit);
+const launch=(x,y)=>rockets.push({x,y:c.height,ty:y,c:COLORS[Math.random()*COLORS.length|0]});
+c.onclick=e=>{const r=c.getBoundingClientRect();launch(e.clientX-r.left,e.clientY-r.top);tone(180,0,.3)};
+setInterval(()=>{if(!document.hidden)launch(30+Math.random()*(c.width-60),40+Math.random()*c.height*.5)},900);
+(function loop(){
+  g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';
+  rockets=rockets.filter(r=>{r.y-=7;g.fillStyle=r.c;g.fillRect(r.x,r.y,3,9);if(r.y>r.ty)return true;
+    for(let i=0;i<80;i++){const a=i/80*6.283,v=1+Math.random()*4;sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:r.c,l:40+Math.random()*30})}return false});
+  sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.05;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2,0,6.3);g.fill();return --p.l>0});
+  requestAnimationFrame(loop);
+})();</script>
+</body>
+</html>

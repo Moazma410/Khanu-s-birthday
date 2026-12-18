@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasons Khan is the best</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html" aria-current=page>Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>Why you are the best</h1><p class="lead">Tap each card to flip it.</p><!-- EDIT the reasons below --><div class="grid"><button class="card" aria-pressed="false"><span class="front"><b>😂</b>Reason 1</span><span class="back"><strong>You make me laugh(vesa zayada hasati mein hi hun aap sariyal ho)</strong></span></button><button class="card" aria-pressed="false"><span class="front"><b>🛡️</b>Reason 2</span><span class="back"><strong>You always on my back</strong>No long explanation needed.</span></button><button class="card" aria-pressed="false"><span class="front"><b>🍕</b>Reason 3</span><span class="back"><strong>I want an ice cream party with you shona</strong></span></button><button class="card" aria-pressed="false"><span class="front"><b>🤫</b>Reason 4</span><span class="back"><strong>Secret keeper</strong>Our stories stay between us(samjha na) </span></button><button class="card" aria-pressed="false"><span class="front"><b>🔥</b>Reason 5</span><span class="back"><strong>You push me</strong>You make me want to do better(my loyal besti)</span></button><button class="card" aria-pressed="false"><span class="front"><b>👑</b>Reason 6</span><span class="back"><strong>You are my Khan Boss</strong>Honestly, that is reason enough.</span></button></div>
+<p class="next"><a class="btn" href="letters.html">Read your letter →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.classList.toggle('flip')));</script>
+</body>
+</html>

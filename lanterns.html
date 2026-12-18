@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterns for Khan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html" aria-current=page>Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>Sky of wishes</h1><p class="lead">Tap a lantern to burst it and reveal a wish. Tap the sky to send more.</p>
+<p class="lead" id="wish" aria-live="polite">&nbsp;</p><div id="night" class="scene"></div><p><button class="btn" id="send">Release a lantern</button></p>
+<p class="next"><a class="btn" href="fireworks.html">Fireworks →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const night=document.getElementById('night');
+const wishes=['Happiness','Success','Good health','Big laughs','Peace','Adventures','Dreams come true','Forever friends'];let w=0;
+function lantern(x){
+  const l=document.createElement('button');l.className='lantern';l.textContent=wishes[w++%wishes.length];
+  l.style.left=(x??8+Math.random()*68)+'%';l.style.animationDuration=9+Math.random()*4+'s';
+  const pop=()=>{if(!l.isConnected)return;const r=l.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,110);boom();document.getElementById('wish').textContent='✨ '+l.textContent+' for Khan ✨';l.remove()};
+  l.onclick=e=>{e.stopPropagation();pop()};l.onanimationend=pop;night.append(l);
+}
+night.onclick=e=>{const r=night.getBoundingClientRect();lantern(Math.max(0,Math.min(78,(e.clientX-r.left)/r.width*100-10)))};
+document.getElementById('send').onclick=()=>lantern();
+lantern(15);setTimeout(()=>lantern(60),900);setInterval(()=>{if(!document.hidden&&night.children.length<6)lantern()},2500);</script>
+</body>
+</html>

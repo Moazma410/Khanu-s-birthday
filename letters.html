@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for Khan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html" aria-current=page>Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>A letter for you</h1><article class="paper" id="paper"><p>Dear Khan,</p><p>Happy birthday! I could have sent a normal message, but you are not a normal friend, so you get a whole letter.</p><p>Thank you for the laughs, the random talks, and for staying when things were not fun. I do not say it enough, but it matters to me.</p><p>I hope this year is kind to you. I hope you get what you have been working for, and I hope you are proud of yourself when you do.</p><p>Whatever changes, I want us to still be annoying each other when we are old.</p><p>Always your best friend(Your Munni)♥</p></article><p><button class="btn ghost" id="all">Show the whole letter</button></p>
+<p class="next"><a class="btn" href="lanterns.html">Release lanterns →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const ps=[...document.querySelectorAll('#paper p')],all=document.getElementById('all'),text=ps.map(p=>[...p.textContent]);
+ps.forEach(p=>p.textContent='');let i=0,j=0;
+const t=setInterval(()=>{ps[i].textContent+=text[i][j++];if(j>=text[i].length){j=0;if(++i>=ps.length){clearInterval(t);all.hidden=true;burst(innerWidth/2,innerHeight/2,160)}}},40);
+all.onclick=()=>{clearInterval(t);ps.forEach((p,k)=>p.textContent=text[k].join(''));all.hidden=true};</script>
+</body>
+</html>

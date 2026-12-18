@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A heart for Khan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html" aria-current=page>Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html">Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>From my heart</h1><p class="lead">Tap the heart.</p>
+<button id="heart" aria-label="Tap the heart"><canvas id="hc" width="640" height="600"></canvas><span>KHAN</span></button>
+<p class="lead" id="love" aria-live="polite"></p><p><button class="btn ghost" id="again">Make the heart again</button></p>
+<p class="next"><a class="btn" href="love.html">One question… →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const h=document.getElementById('hc').getContext('2d'),dots=[];
+for(let i=0;i<700;i++){
+  const t=Math.random()*6.283,k=i<250?1:Math.sqrt(Math.random());
+  const x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  dots.push({x:320+x*k*18-8,y:270-y*k*18+8,sx:Math.random()*640,sy:Math.random()*600,d:Math.random()*1200,c:['#ff5d73','#ff8fab','#ffd23f','#ff2e63'][i%4],s:14+Math.random()*16});
+}
+let start=performance.now();
+function draw(now){
+  h.clearRect(0,0,640,600);let done=true;
+  for(const d of dots){const q=Math.max(0,Math.min(1,(now-start-d.d)/1600)),e=1-Math.pow(1-q,3);if(q<1)done=false;
+    h.fillStyle=d.c;h.font=d.s+'px serif';h.fillText('♥',d.sx+(d.x-d.sx)*e,d.sy+(d.y-d.sy)*e);}
+  if(!done)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+document.getElementById('again').onclick=()=>{dots.forEach(d=>{d.sx=Math.random()*640;d.sy=Math.random()*600});start=performance.now();requestAnimationFrame(draw)};
+const lines=['You are my favourite person.','Best friend, today and always.','Thank you for every laugh.','Life is better with you in it.','Stay happy, Khan.'];let n=0;
+document.getElementById('heart').onclick=()=>{document.getElementById('love').textContent=lines[n++%lines.length];burst(innerWidth/2,innerHeight/2,90);tone(520,0,.2);tone(660,.15,.25)};</script>
+</body>
+</html>

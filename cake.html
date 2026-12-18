@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khan's cake</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Boom</a><a href="wishes.html">Wishes</a><a href="reasons.html">Reasons</a><a href="letters.html">Letters</a><a href="lanterns.html">Lanterns</a><a href="fireworks.html">Fireworks</a><a href="heart.html">Heart</a><a href="love.html">Love?</a><a href="album.html">Album</a><a href="cake.html" aria-current=page>Cake</a><a href="game.html">Game</a><a href="surprise.html">Surprise</a></nav>
+<main>
+<h1>Make a wish, Khan</h1><p class="lead" id="msg">Tap each flame to blow it out.</p>
+<div class="cake"><div class="candles"><button class="candle" aria-label="Blow out candle"><i></i></button><button class="candle" aria-label="Blow out candle"><i></i></button><button class="candle" aria-label="Blow out candle"><i></i></button><button class="candle" aria-label="Blow out candle"><i></i></button><button class="candle" aria-label="Blow out candle"><i></i></button></div><div class="tier top"></div><div class="tier base">KHAN</div><div class="plate"></div></div>
+<p><button class="btn ghost" id="relight">Light them again</button></p>
+<p class="next"><a class="btn" href="game.html">Play a game →</a></p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+<script>
+const cs=[...document.querySelectorAll('.candle')],msg=document.getElementById('msg');
+cs.forEach(c=>c.onclick=()=>{
+  if(c.classList.contains('out'))return;c.classList.add('out');tone(300,0,.12);
+  if(cs.every(x=>x.classList.contains('out'))){msg.textContent='Wish locked in! Happy Birthday, Khan 🎉';burst(innerWidth/2,innerHeight/3,220);happyTune();}
+});
+document.getElementById('relight').onclick=()=>{cs.forEach(c=>c.classList.remove('out'));msg.textContent='Tap each flame to blow it out.';};</script>
+</body>
+</html>
